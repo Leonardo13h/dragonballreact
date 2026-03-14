@@ -1,0 +1,75 @@
+.app {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 100vh;
+    }
+
+    .card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #2d1b00 100%);
+  border: 3px solid #FF6200;
+  box-shadow: 0 10px 30px rgba(255, 98, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: all 0.4s ease;
+}
+
+.card-hover {
+  transform: translateY(-10px) scale(1.02) !important;
+  box-shadow: 0 20px 40px rgba(255, 98, 0, 0.6) !important;
+}
+
+.dragon-img {
+  object-fit: cover;
+  object-position: center top;
+  height: 350px;
+  filter: brightness(0.9) contrast(1.1);
+  transition: filter 0.3s ease;
+}
+
+.card-hover .dragon-img {
+  filter: brightness(1.1) contrast(1.2);
+}
+
+.energy-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(255,98,0,0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-hover .energy-overlay {
+  opacity: 1;
+}
+
+.text-gold {
+  color: #FFD700 !important;
+  font-size: 1.4rem !important;
+}
+
+.ki-power {
+  color: #FF8C00 !important;
+  font-size: 1.1rem !important;
+}
+
+.race-tag {
+  color: #FF4500 !important;
+  font-size: 1rem !important;
+}
+
+.modal-btn, .detail-btn {
+  transition: all 0.3s ease;
+}
+
+.modal-btn:hover {
+  background: rgba(0,191,255,0.3) !important;
+  transform: scale(1.1) !important;
+}
+
+.detail-btn:hover {
+  background: rgba(255,215,0,0.3) !important;
+  transform: scale(1.1) !important;
+  color: #FF6200 !important;
+}
