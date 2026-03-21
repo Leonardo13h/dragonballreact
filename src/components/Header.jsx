@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import FiltroPlaneta from './FiltroPlaneta';
 
 const Header = () => {
   return (
@@ -99,6 +100,31 @@ const Header = () => {
                 ⚡ Transformaciones
               </Link>
             </li>
+            <li className="nav-item mx-3">
+              <Link 
+                to="Planetas" 
+                className="nav-link fw-bold px-4 py-2 rounded-pill" 
+                style={{
+                  background: 'rgba(255,255,255,0.15)',
+                  color: '#FFF',
+                  textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+                  transition: 'all 0.3s ease',
+                  border: '2px solid rgba(255,255,255,0.3)'
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.background = 'rgba(255,215,0,0.3)';
+                  e.target.style.transform = 'scale(1.05)';
+                  e.target.style.boxShadow = '0 5px 15px rgba(255,215,0,0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.background = 'rgba(255,255,255,0.15)';
+                  e.target.style.transform = 'scale(1)';
+                  e.target.style.boxShadow = 'none';
+                }}
+              >
+                 Planetas
+              </Link>
+            </li>
 
             {/* Dropdown Planetas */}
             <li className="nav-item mx-3 dropdown">
@@ -118,14 +144,11 @@ const Header = () => {
                 🌍 Planetas
               </Link>
               <ul className="dropdown-menu" style={{ 
-                background: 'linear-gradient(135deg, #FF6200 0%, #FF8C00 100%)',
+                background: 'linear-gradient(135deg, #ffa200 0%, #ff3300 100%)',
                 border: 'none',
                 boxShadow: '0 10px 30px rgba(255,98,0,0.7)'
               }}>
-                <li><Link to="planeta/tierra" className="dropdown-item fw-bold text-white py-2">🌎 Tierra</Link></li>
-                <li><Link to="planeta/namek" className="dropdown-item fw-bold text-white py-2">🟢 Namek</Link></li>
-                <li><hr className="dropdown-divider bg-white opacity-50" /></li>
-                <li><Link to="planeta/vegeta" className="dropdown-item fw-bold text-white py-2">🔴 Planeta Vegeta</Link></li>
+                <FiltroPlaneta/>
               </ul>
             </li>
           </ul>

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-//zona e importacion
+
 const API = "https://dragonball-api.com/api/characters?page=1&limit=100";
 
 const Personajes = () => {
-  //zona de la logica
+  
   const [datos, setDatos] = useState([]); //para los datos
   const [loading, setLoading] = useState(true); //para la carga
   const [error, setError] = useState(null); //para el error
@@ -19,7 +19,7 @@ const Personajes = () => {
       }
 
       const data = await response.json();
-      // console.log(data)
+      
       setDatos(data.items);
       setLoading(false);
     } catch (err) {
@@ -52,7 +52,7 @@ const Personajes = () => {
   }
 
   return (
-    <div className="container text-center">
+    <div className="container">
       {/* zona de renderizado*/}
       <h4 className="text-center py-5">
         {datos.length} Personajes de Dragon ball
@@ -60,6 +60,11 @@ const Personajes = () => {
       </h4>
       <div className="row">
   {datos.map((item, index) => (
+
+    
+
+
+    
     <div key={index} className="col-sm-6 col-md-4 col-lg-3 col-xl-2 mb-5">
       <div 
         className="card h-100 position-relative overflow-hidden dragon-card"
@@ -72,7 +77,7 @@ const Personajes = () => {
             src={item.image} 
             alt={item.name}
             className="dragon-img" 
-            width={200} height={300}
+            width={175} height={300}
           />
           <div className="energy-overlay" />
         </div>
@@ -99,14 +104,14 @@ const Personajes = () => {
             <button
               type="button"
               className="btn btn-outline-info btn-sm px-4 py-2 fw-bold rounded-pill modal-btn"
-              data-bs-toggle="modal"
-              data-bs-target={`#modal-${index}`}
+              data-bs-toggle="modal" 
+              data-bs-target="#exampleModal"
             >
               👁️ Modal
             </button>
             
             <Link 
-              to={`/detallepersonajes/${index}`}
+              to={`/detallepersonajes/${item.id}/${item.name}`}
               className="btn btn-outline-warning btn-sm px-4 py-2 fw-bold rounded-pill detail-btn"
             >
               ⚡ Detalle
@@ -114,7 +119,56 @@ const Personajes = () => {
           </div>
         </div>
       </div>
+
+
+
+
+      
+<div>
+  {/* Button trigger modal */}
+  
+  {/* Modal */}
+  <div className="modal fade" id="exampleModal" tabIndex={-1} aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div className="modal-dialog modal-lg">
+      <div className="modal-content">
+        <div className="modal-header">
+          <h1 className="modal-title fs-5" id="exampleModalLabel">Informacion completa</h1>
+          <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close" />
+        </div>
+        <div className="modal-body">
+          <div className="row">
+
+            <div className="col-md-4">
+              <img src={item.image} alt={item.name} className="img-fluid" />
+            </div>
+            <div className="col-md-8">
+
+              <h3>{item.id}</h3>
+              <h3>{item.name}</h3>
+              <h3>{item.ki}</h3>
+              <h3>{item.maxKi}</h3>
+              <h3>{item.race}</h3>
+              <h3>{item.gender}</h3>
+              <p>{item.description}</p>
+              
+            </div>
+          </div>
+        </div>
+        <div className="modal-footer">
+          <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
+
+
+
+
+
+
+    </div>
+    
   ))}
 </div>
 </div>
